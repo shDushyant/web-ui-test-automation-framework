@@ -1,0 +1,33 @@
+{
+  "tests": [
+    {
+      "name": "tests/python/test_dashboard.py::test_dashboard_metrics_are_visible",
+      "browser": "chrome",
+      "status": "passed",
+      "duration": 1.82,
+      "category": "smoke"
+    },
+    {
+      "name": "tests/python/test_dashboard.py::test_browser_filter_shows_only_matching_rows",
+      "browser": "firefox",
+      "status": "passed",
+      "duration": 2.14,
+      "category": "regression"
+    },
+    {
+      "name": "tests/python/test_dashboard.py::test_saving_environment_settings_shows_confirmation",
+      "browser": "edge",
+      "status": "passed",
+      "duration": 1.56,
+      "category": "regression"
+    },
+    {
+      "name": "tests/python/test_dashboard.py::test_run_suite_button_returns_to_ready_state",
+      "browser": "chrome",
+      "status": "flaky",
+      "duration": 3.41,
+      "category": "smoke"
+    }
+  ]
+}
+

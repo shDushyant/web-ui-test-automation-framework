@@ -1,0 +1,17 @@
+{
+  "name": "web-ui-test-automation-framework",
+  "version": "1.0.0",
+  "description": "Cross-browser UI automation framework with Selenium, WebDriverIO, Pytest, POM, CI, and HTML reports.",
+  "private": true,
+  "scripts": {
+    "test": "wdio run wdio.conf.js"
+  },
+  "devDependencies": {
+    "@wdio/cli": "^9.5.8",
+    "@wdio/local-runner": "^9.5.8",
+    "@wdio/mocha-framework": "^9.5.8",
+    "@wdio/spec-reporter": "^9.5.8",
+    "webdriverio": "^9.5.8"
+  }
+}
+

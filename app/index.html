@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QA Command Center</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Primary">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">QA</span>
+          <div>
+            <strong>Command Center</strong>
+            <span>Regression Ops</span>
+          </div>
+        </div>
+        <nav class="nav-list">
+          <a class="active" href="#overview" data-testid="nav-overview">Overview</a>
+          <a href="#suite" data-testid="nav-suite">Suite</a>
+          <a href="#reports" data-testid="nav-reports">Reports</a>
+          <a href="#settings" data-testid="nav-settings">Settings</a>
+        </nav>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Cross-browser E2E automation</p>
+            <h1>Web UI Test Automation Framework</h1>
+          </div>
+          <div class="actions">
+            <button class="icon-btn" type="button" title="Refresh metrics" data-testid="refresh-button" aria-label="Refresh metrics">
+              <span aria-hidden="true">R</span>
+            </button>
+            <button class="primary-btn" type="button" data-testid="run-suite-button">
+              <span aria-hidden="true">P</span>
+              Run suite
+            </button>
+          </div>
+        </header>
+
+        <section class="metrics-grid" id="overview" aria-label="Framework metrics">
+          <article class="metric">
+            <span>Browsers</span>
+            <strong data-testid="browser-count">3</strong>
+            <small>Chrome, Firefox, Edge</small>
+          </article>
+          <article class="metric">
+            <span>Components</span>
+            <strong data-testid="component-count">40+</strong>
+            <small>Reusable POM modules</small>
+          </article>
+          <article class="metric">
+            <span>Duplication</span>
+            <strong data-testid="duplication-reduction">-60%</strong>
+            <small>Script reuse improved</small>
+          </article>
+          <article class="metric">
+            <span>Test cases</span>
+            <strong data-testid="test-count">100+</strong>
+            <small>Functional, boundary, negative</small>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <section class="panel suite-panel" id="suite">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Suite control</p>
+                <h2>Execution Matrix</h2>
+              </div>
+              <div class="segmented" role="group" aria-label="Browser filter">
+                <button class="active" type="button" data-browser="all" data-testid="filter-all">All</button>
+                <button type="button" data-browser="chrome" data-testid="filter-chrome">Chrome</button>
+                <button type="button" data-browser="firefox" data-testid="filter-firefox">Firefox</button>
+                <button type="button" data-browser="edge" data-testid="filter-edge">Edge</button>
+              </div>
+            </div>
+
+            <div class="suite-list" data-testid="suite-list">
+              <article class="test-row" data-browser="chrome" data-status="passed">
+                <span class="status passed"></span>
+                <div>
+                  <strong>Login happy path</strong>
+                  <small>Functional | Chrome | 1.8s</small>
+                </div>
+                <span>Passed</span>
+              </article>
+              <article class="test-row" data-browser="firefox" data-status="passed">
+                <span class="status passed"></span>
+                <div>
+                  <strong>Boundary search query</strong>
+                  <small>Boundary | Firefox | 2.1s</small>
+                </div>
+                <span>Passed</span>
+              </article>
+              <article class="test-row" data-browser="edge" data-status="flaky">
+                <span class="status flaky"></span>
+                <div>
+                  <strong>Report export retry</strong>
+                  <small>Negative | Edge | 3.4s</small>
+                </div>
+                <span>Flaky</span>
+              </article>
+              <article class="test-row" data-browser="chrome" data-status="failed">
+                <span class="status failed"></span>
+                <div>
+                  <strong>Coverage threshold guard</strong>
+                  <small>Negative | Chrome | 1.2s</small>
+                </div>
+                <span>Failed</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel" id="reports">
+            <div class="panel-header compact">
+              <div>
+                <p class="eyebrow">Report insight</p>
+                <h2>Pass Trend</h2>
+              </div>
+              <span class="trend-badge" data-testid="trend-label">+12%</span>
+            </div>
+            <div class="chart" aria-label="Pass trend chart" data-testid="pass-trend-chart">
+              <span style="--h: 44%"></span>
+              <span style="--h: 58%"></span>
+              <span style="--h: 51%"></span>
+              <span style="--h: 72%"></span>
+              <span style="--h: 79%"></span>
+              <span style="--h: 86%"></span>
+              <span style="--h: 91%"></span>
+            </div>
+            <div class="report-summary">
+              <div><strong data-testid="passed-tests">92</strong><span>Passed</span></div>
+              <div><strong data-testid="failed-tests">5</strong><span>Failed</span></div>
+              <div><strong data-testid="flaky-tests">3</strong><span>Flaky</span></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel settings-panel" id="settings">
+          <div>
+            <p class="eyebrow">Run configuration</p>
+            <h2>Environment Settings</h2>
+          </div>
+          <form class="settings-form" data-testid="settings-form">
+            <label>
+              Browser
+              <select name="browser" data-testid="browser-select">
+                <option value="chrome">Chrome</option>
+                <option value="firefox">Firefox</option>
+                <option value="edge">Edge</option>
+              </select>
+            </label>
+            <label>
+              Base URL
+              <input name="baseUrl" data-testid="base-url-input" value="http://localhost:8080" maxlength="120">
+            </label>
+            <label class="toggle">
+              <input type="checkbox" name="headless" data-testid="headless-checkbox" checked>
+              <span>Headless mode</span>
+            </label>
+            <button class="secondary-btn" type="submit" data-testid="save-settings-button">Save settings</button>
+          </form>
+          <p class="toast" data-testid="settings-toast" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+    </main>
+    <script src="main.js"></script>
+  </body>
+</html>
+
